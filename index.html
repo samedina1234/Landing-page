@@ -31,23 +31,33 @@
         <div class="nav-desktop">
             <div class="btn-group">
                 <a href="login.html" id="Iniciar-sesion">Iniciar sesión</a>
-                <a href="login.html" class="btn">Comenzar</a>
+                <a href="home.html" class="btn">Comenzar</a>
                 <a href="#Contacto" class="btn">Descargar</a>
             </div>
         </div>
 
         <!-- Botón menú móvil -->
-        <button class="menu-toggle">&#9776;</button>
+        <button class="menu-toggle" id="menu-btn"><i data-lucide="menu"></i></button>
 
-        <!-- Menú móvil desplegable -->
-        <div class="mobile-menu">
-            <a href="#Solucion">Solución</a>
-            <a href="#Caracteristicas">Características</a>
-            <a href="#Testimonios">Testimonios</a>
-            <a href="#Contacto">Contacto</a>
+        <!-- Menú móvil -->
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-header">
+                <img src="img/Favicon Harmony Blanco.svg" alt="Harmony Logo">
+                <span>Harmony</span>
+            </div>
+
+            <a href="#Solucion" class="mobile-link"><i data-lucide="lightbulb"></i><span>Solución</span></a>
+            <a href="#Caracteristicas" class="mobile-link"><i data-lucide="star"></i><span>Características</span></a>
+            <a href="#Testimonios" class="mobile-link"><i
+                    data-lucide="message-square-quote"></i><span>Testimonios</span></a>
+            <a href="#Contacto" class="mobile-link"><i data-lucide="phone"></i><span>Contacto</span></a>
+
             <hr>
-            <a href="#Descargar" class="btn">Descargar</a>
-            <a href="login.html" class="btn">Iniciar sesión</a>
+
+            <a href="#Descargar" class="mobile-link btn"><i data-lucide="download"></i><span>Descargar</span></a>
+            <a href="login.html" class="mobile-link btn"><i data-lucide="log-in"></i><span>Iniciar sesión</span></a>
+            <a href="home.html" class="mobile-link btn"><i
+                    data-lucide="square-arrow-out-up-right"></i><span>Comenzar</span></a>
         </div>
     </nav>
 
@@ -168,7 +178,7 @@
 
         <!-- 4. Sección de Como Funciona -->
         <section id="ComoFunciona" class="how-it-works">
-            <h2 class="section-title" data-aos="fade-up">Cómo funciona Harmony</h2>
+            <h2 class="section-title" data-aos="fade-up">¿Cómo funciona Harmony?</h2>
             <div class="steps">
 
                 <div id="step1" class="step" data-aos="fade-right">
@@ -177,7 +187,8 @@
                         <div class="overlay"></div>
                         <div class="step-content">
                             <h3>1. Busca</h3>
-                            <p>Explora perfiles de músicos, bandas y proyectos que se alinean con tu estilo cerca de ti.</p>
+                            <p>Explora perfiles de músicos, bandas y proyectos que se alinean con tu estilo cerca de ti.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -188,7 +199,8 @@
                         <div class="overlay"></div>
                         <div class="step-content">
                             <h3>2. Conecta</h3>
-                            <p>Revisa su perfil, inicia conversaciones, comparte tu visión y encuentra aliados creativos.</p>
+                            <p>Revisa su perfil, inicia conversaciones, comparte tu visión y encuentra aliados
+                                creativos.</p>
                         </div>
                     </div>
                 </div>
@@ -298,7 +310,7 @@
         <!-- 7. Sección de CTA Final -->
         <section id="Contacto" class="cta-final">
             <div class="cta-card">
-                <img src="img/Logo Harmony-Photoroom.png" alt="Logo" class="cta-logo">
+                <img src="img/Logo Harmony Negro.svg" alt="Logo" class="cta-logo">
                 <h2>Conecta en Harmony</h2>
                 <p>Únete a nuestra comunidad y conecta con miles de artistas, productores y fans.</p>
 
@@ -360,6 +372,31 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileLinks = document.querySelectorAll(".mobile-menu a");
+
+        // Alternar menú móvil
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("active");
+            menuBtn.innerHTML = mobileMenu.classList.contains("active")
+                ? '<i data-lucide="x"></i>'
+                : '<i data-lucide="menu"></i>';
+            lucide.createIcons();
+        });
+
+        // Marcar enlace activo (solo móvil)
+        mobileLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                mobileLinks.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+            });
+        });
+    </script>
     <script>
         // Inicializar AOS
         AOS.init({
@@ -384,21 +421,6 @@
                 768: { slidesPerView: 2 },
                 1024: { slidesPerView: 3 }
             }
-        });
-    </script>
-    <script>
-        const toggle = document.querySelector('.menu-toggle');
-        const mobileMenu = document.querySelector('.mobile-menu');
-
-        toggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-        });
-
-        // Cerrar el menú móvil al hacer clic en un enlace
-        document.querySelectorAll('.mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-            });
         });
     </script>
     <script>

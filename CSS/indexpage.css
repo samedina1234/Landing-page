@@ -123,13 +123,14 @@ section {
     top: 0;
     left: 0;
     width: 100%;
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(12px);
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 1rem 2rem;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(10px);
+    transition: background 0.4s ease;
 }
 
 .navbar.navbar-scrolled {
@@ -149,49 +150,93 @@ section {
     color: var(--color-secondary);
 }
 
+/* === MENÚ MÓVIL === */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
 .mobile-menu {
     position: fixed;
     top: 0;
     right: -100%;
-    /* escondido a la derecha */
-    width: 250px;
+    width: 270px;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 2rem;
-    transition: right 0.4s ease-in-out;
-    /* animación */
-    z-index: 999;
+    gap: 1.2rem;
+    transition: right 0.4s ease;
 }
 
-/* Cuando está activo, entra */
 .mobile-menu.active {
     right: 0;
+}
+
+/* Encabezado del menú móvil (logo y texto) */
+.mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.mobile-header img {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.mobile-header span {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-light);
 }
 
 .mobile-menu a {
     color: var(--color-text-light);
     text-decoration: none;
-    margin: 1rem 0;
     font-weight: 600;
-    width: 100%;
-    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
 }
 
-.menu-toggle {
-    display: none;
-    /* ✅ Oculto en desktop */
-    font-size: 2rem;
-    background: none;
+/* Estado hover o activo */
+.mobile-menu a:hover,
+.mobile-menu a.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-secondary);
+    transform: translateX(5px);
+}
+
+/* Divisor */
+.mobile-menu hr {
     border: none;
-    color: var(--color-text-light);
-    cursor: pointer;
-    z-index: 1000;
-    position: relative;
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 1rem 0;
 }
 
+/* Botones */
+.mobile-menu .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 12px;
+    font-weight: 700;
+}
 
 /* 1. Sección Principal (Hero) */
 .hero {
@@ -689,23 +734,6 @@ section {
 
     .menu-toggle {
         display: block;
-    }
-
-    .mobile-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(74, 0, 56, 0.95);
-        flex-direction: column;
-        align-items: center;
-        padding: 1rem;
-        z-index: 1000;
-    }
-
-    .mobile-menu.active {
-        display: flex;
     }
 
     .features-grid {
