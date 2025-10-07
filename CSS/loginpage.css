@@ -1,8 +1,10 @@
 :root {
-    --color-primary: #5A1E9E;
+    --color-primary: #820D76;
     /* Morado */
     --color-secondary: #FDCA40;
     /* Amarillo */
+    --color-tertiary: #086788;
+    /* Azul */
     --color-text-light: #f4f4f4;
     --color-text-dark: #333;
     --color-background-dark: #1a1a1a;
@@ -13,10 +15,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
     background-color: var(--color-background-dark); /* Un negro menos puro, más agradable a la vista */
     color: var(--color-text-light);
     display: flex;

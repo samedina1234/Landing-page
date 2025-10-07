@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Harmony</title>
+    <link rel="icon" type="image/x-icon" href="img/Favicon Harmony Blanco.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="CSS/homepage.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="logo">
+                <img src="img/Favicon Harmony Blanco.svg" alt="Harmony Logo">
+                <span>Harmony</span>
+            </div>
+
+            <nav class="menu">
+                <a href="home.html"><i data-lucide="home"></i><span>Inicio</span></a>
+                <a href="explore.html"><i data-lucide="compass"></i><span>Explorar</span></a>
+                <a href="chats.html"><i data-lucide="message-circle"></i><span>Chats</span></a>
+                <a href="connections.html"><i data-lucide="users-round"></i><span>Conexiones</span></a>
+                <a href="profile.html"><i data-lucide="user-round"></i><span>Perfil</span></a>
+                <a href="favorites.html"><i data-lucide="heart"></i><span>Favoritos</span></a>
+            </nav>
+        </div>
+
+        <div class="bottom">
+            <a href="settings.html"><i data-lucide="settings"></i><span>Configuración</span></a>
+            <a href="logout.html"><i data-lucide="log-out"></i><span>Cerrar sesión</span></a>
+        </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main style="margin-left:250px; padding:2rem;">
+        <h1>Bienvenido a Harmony</h1>
+        <p>Aquí va tu contenido por explorar...</p>
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script>
+        lucide.createIcons();
+
+        // 🟡 Marca automáticamente el enlace activo según la URL
+        const currentPage = window.location.pathname.split("/").pop(); // Obtiene el nombre del archivo actual
+        const links = document.querySelectorAll(".sidebar .menu a");
+
+        links.forEach(link => {
+            const linkPage = link.getAttribute("href");
+
+            // Si la URL coincide o es index.html para home, se marca activo
+            if (linkPage === currentPage || (currentPage === "" && linkPage === "home.html")) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+
+            // También mantiene el comportamiento por clic (opcional si usas SPA)
+            link.addEventListener("click", () => {
+                links.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+            });
+        });
+    </script>
+</body>
