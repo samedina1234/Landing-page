@@ -103,6 +103,14 @@
             transform: scale(1.03);
         }
 
+        a.card,
+        a.job-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
         /* =============================
        1️⃣ CARRUSEL DE PROPUESTAS
     ============================== */
@@ -306,30 +314,42 @@
         .modal {
             display: none;
             position: fixed;
-            z-index: 9999;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
             justify-content: center;
-            backdrop-filter: blur(5px);
+            align-items: center;
         }
 
         .modal-content {
-            background: #1a1a1a;
+            background: #1c1c1c;
             padding: 2rem;
             border-radius: 1rem;
             width: 90%;
-            max-width: 600px;
-            text-align: center;
-            color: var(--color-text-light);
-            box-shadow: 0 0 30px rgba(253, 202, 64, 0.3);
+            max-width: 500px;
+            color: white;
             position: relative;
+            box-shadow: 0 0 20px rgba(253, 202, 64, 0.3);
         }
 
         .modal-content img {
             width: 100%;
             border-radius: 0.8rem;
             margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #fff;
         }
 
         .modal-content button {
@@ -391,77 +411,85 @@
             <div class="swiper proposals-swiper">
                 <div class="swiper-wrapper">
                     <!-- Card ejemplo -->
-                    <div class="swiper-slide card" data-aos="fade-up">
-                        <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
-                                alt="Proyecto musical">
-                            <div class="img-overlay">Ver más detalles</div>
-                        </div>
-                        <div class="proposal-info">
-                            <h3>Busco vocalista para EP</h3>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="user"></i> Luna Vega</span>
-                                <span><i data-lucide="music"></i> Indie Pop</span>
+                    <div class="swiper-slide">
+                        <a href="#" class="card" data-aos="fade-up" data-type="proposal">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
+                                    alt="Proyecto musical">
+                                <div class="img-overlay">Ver más detalles</div>
                             </div>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="map-pin"></i> Quito</span>
-                                <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                            <div class="proposal-info">
+                                <h3>Busco vocalista para EP</h3>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="user"></i> Luna Vega</span>
+                                    <span><i data-lucide="music"></i> Indie Pop</span>
+                                </div>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="map-pin"></i> Quito</span>
+                                    <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
-                    <div class="swiper-slide card" data-aos="fade-up">
-                        <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
-                                alt="Proyecto musical">
-                            <div class="img-overlay">Ver más detalles</div>
-                        </div>
-                        <div class="proposal-info">
-                            <h3>Busco vocalista para EP</h3>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="user"></i> Luna Vega</span>
-                                <span><i data-lucide="music"></i> Indie Pop</span>
+                    <div class="swiper-slide">
+                        <a href="#" class="card" data-aos="fade-up" data-type="proposal">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
+                                    alt="Proyecto musical">
+                                <div class="img-overlay">Ver más detalles</div>
                             </div>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="map-pin"></i> Quito</span>
-                                <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                            <div class="proposal-info">
+                                <h3>Busco vocalista para EP</h3>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="user"></i> Luna Vega</span>
+                                    <span><i data-lucide="music"></i> Indie Pop</span>
+                                </div>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="map-pin"></i> Quito</span>
+                                    <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
-                    <div class="swiper-slide card" data-aos="fade-up">
-                        <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
-                                alt="Proyecto musical">
-                            <div class="img-overlay">Ver más detalles</div>
-                        </div>
-                        <div class="proposal-info">
-                            <h3>Busco vocalista para EP</h3>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="user"></i> Luna Vega</span>
-                                <span><i data-lucide="music"></i> Indie Pop</span>
+                    <div class="swiper-slide">
+                        <a href="#" class="card" data-aos="fade-up" data-type="proposal">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
+                                    alt="Proyecto musical">
+                                <div class="img-overlay">Ver más detalles</div>
                             </div>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="map-pin"></i> Quito</span>
-                                <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                            <div class="proposal-info">
+                                <h3>Busco vocalista para EP</h3>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="user"></i> Luna Vega</span>
+                                    <span><i data-lucide="music"></i> Indie Pop</span>
+                                </div>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="map-pin"></i> Quito</span>
+                                    <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
-                    <div class="swiper-slide card" data-aos="fade-up">
-                        <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
-                                alt="Proyecto musical">
-                            <div class="img-overlay">Ver más detalles</div>
-                        </div>
-                        <div class="proposal-info">
-                            <h3>Busco vocalista para EP</h3>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="user"></i> Luna Vega</span>
-                                <span><i data-lucide="music"></i> Indie Pop</span>
+                    <div class="swiper-slide">
+                        <a href="#" class="card" data-aos="fade-up" data-type="proposal">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2"
+                                    alt="Proyecto musical">
+                                <div class="img-overlay">Ver más detalles</div>
                             </div>
-                            <div class="proposal-meta">
-                                <span><i data-lucide="map-pin"></i> Quito</span>
-                                <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                            <div class="proposal-info">
+                                <h3>Busco vocalista para EP</h3>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="user"></i> Luna Vega</span>
+                                    <span><i data-lucide="music"></i> Indie Pop</span>
+                                </div>
+                                <div class="proposal-meta">
+                                    <span><i data-lucide="map-pin"></i> Quito</span>
+                                    <span><i data-lucide="dollar-sign"></i> Monetización: 50/50</span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="swiper-pagination"></div>
@@ -547,14 +575,14 @@
         <!-- 🔹 Sección 4: Trabajar -->
         <section class="section">
             <h2 class="section-title">Trabajar</h2>
-            <div class="job-card">
+            <a href="#" class="job-card" data-type="job">
                 <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Proyecto">
                 <div class="job-info">
                     <h3>Productor para sencillo</h3>
                     <p>Busco productor con experiencia en R&B y mezcla digital. Trabajo remoto.</p>
                     <p><i data-lucide="map-pin"></i> Cuenca — <strong>Remoto</strong></p>
                 </div>
-            </div>
+            </a>
         </section>
     </main>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -615,48 +643,6 @@
                 768: { slidesPerView: 4 }, // tablets o superior
             },
         });
-
-        const proposalCards = document.querySelectorAll(".proposals .card");
-        const modal = document.getElementById("proposal-modal");
-        const closeModal = document.querySelector(".close-modal");
-
-        proposalCards.forEach(card => {
-            card.addEventListener("click", () => {
-                document.getElementById("modal-image").src = card.querySelector("img").src;
-                document.getElementById("modal-title").textContent = card.querySelector("h3").textContent;
-                document.getElementById("modal-artist").textContent = card.querySelectorAll(".proposal-meta span")[0].textContent;
-                document.getElementById("modal-genre").textContent = card.querySelectorAll(".proposal-meta span")[1].textContent;
-                document.getElementById("modal-location").textContent = card.querySelectorAll(".proposal-meta span")[2].textContent;
-                document.getElementById("modal-money").textContent = card.querySelectorAll(".proposal-meta span")[3].textContent;
-                document.getElementById("modal-description").textContent =
-                    "Descripción breve del proyecto. Aquí puedes incluir una introducción o detalles de colaboración.";
-                modal.style.display = "flex";
-            });
-        });
-
-        closeModal.addEventListener("click", () => (modal.style.display = "none"));
-        window.addEventListener("click", e => {
-            if (e.target === modal) modal.style.display = "none";
-        });
-
-        // ==========================================
-        // 🟡 Modal para Trabajos (reutiliza el mismo modal)
-        // ==========================================
-        const jobCards = document.querySelectorAll(".job-card");
-
-        jobCards.forEach(job => {
-            job.addEventListener("click", () => {
-                document.getElementById("modal-image").src = job.querySelector("img").src;
-                document.getElementById("modal-title").textContent = job.querySelector("h3").textContent;
-                document.getElementById("modal-artist").textContent = "Empresa o artista";
-                document.getElementById("modal-genre").textContent = "Área de trabajo";
-                document.getElementById("modal-location").textContent = job.querySelector(".job-info p i")?.nextSibling?.textContent.trim() || "Ubicación no especificada";
-                document.getElementById("modal-money").textContent = "Negociable";
-                document.getElementById("modal-description").textContent =
-                    job.querySelector(".job-info p").textContent;
-                modal.style.display = "flex";
-            });
-        });
     </script>
     <div id="proposal-modal" class="modal">
         <div class="modal-content" data-aos="zoom-in">
@@ -671,4 +657,51 @@
             <button id="cta-join">🤝 Unirme a colaborar</button>
         </div>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const proposalCards = document.querySelectorAll(".proposals .card");
+            const modal = document.getElementById("proposal-modal");
+            const closeModal = document.querySelector(".close-modal");
+
+            proposalCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    document.getElementById("modal-image").src = card.querySelector("img").src;
+                    document.getElementById("modal-title").textContent = card.querySelector("h3").textContent;
+                    document.getElementById("modal-artist").textContent = card.querySelectorAll(".proposal-meta span")[0].textContent;
+                    document.getElementById("modal-genre").textContent = card.querySelectorAll(".proposal-meta span")[1].textContent;
+                    document.getElementById("modal-location").textContent = card.querySelectorAll(".proposal-meta span")[2].textContent;
+                    document.getElementById("modal-money").textContent = card.querySelectorAll(".proposal-meta span")[3].textContent;
+                    document.getElementById("modal-description").textContent =
+                        "Descripción breve del proyecto. Aquí puedes incluir una introducción o detalles de colaboración.";
+                    modal.style.display = "flex";
+                });
+            });
+
+            closeModal.addEventListener("click", () => (modal.style.display = "none"));
+            window.addEventListener("click", e => {
+                if (e.target === modal) modal.style.display = "none";
+            });
+
+            // ==========================================
+            // 🟡 Modal para Trabajos (reutiliza el mismo modal)
+            // ==========================================
+            const jobCards = document.querySelectorAll(".job-card");
+
+            jobCards.forEach(job => {
+                job.addEventListener("click", () => {
+                    document.getElementById("modal-image").src = job.querySelector("img").src;
+                    document.getElementById("modal-title").textContent = job.querySelector("h3").textContent;
+                    document.getElementById("modal-artist").textContent = "Empresa o artista";
+                    document.getElementById("modal-genre").textContent = "Área de trabajo";
+                    document.getElementById("modal-location").textContent = job.querySelector(".job-info p i")?.nextSibling?.textContent.trim() || "Ubicación no especificada";
+                    document.getElementById("modal-money").textContent = "Negociable";
+                    document.getElementById("modal-description").textContent =
+                        job.querySelector(".job-info p").textContent;
+                    modal.style.display = "flex";
+                });
+            });
+        });
+    </script>
 </body>
