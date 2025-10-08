@@ -41,11 +41,6 @@
 
         <!-- Menú móvil -->
         <div class="mobile-menu" id="mobile-menu">
-            <div class="mobile-header">
-                <img src="img/Favicon Harmony Blanco.svg" alt="Harmony Logo">
-                <span>Harmony</span>
-            </div>
-
             <a href="#Solucion" class="mobile-link"><i data-lucide="lightbulb"></i><span>Solución</span></a>
             <a href="#Caracteristicas" class="mobile-link"><i data-lucide="star"></i><span>Características</span></a>
             <a href="#Testimonios" class="mobile-link"><i
@@ -434,6 +429,14 @@
                     navbar.classList.remove("navbar-scrolled");
                 }
             });
+        });
+        // Cerrar menú móvil al cambiar el tamaño de la ventana
+        window.addEventListener("resize", () => {
+            if (window.innerWidth >= 1024 && mobileMenu.classList.contains("active")) {
+                mobileMenu.classList.remove("active");
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            }
         });
     </script>
 </body>
