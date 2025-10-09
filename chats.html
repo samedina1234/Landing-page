@@ -12,6 +12,248 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
     <link rel="stylesheet" href="CSS/homepage.css">
+    <style>
+        :root {
+            --color-primary: #820D76;
+            --color-secondary: #FDCA40;
+            --color-tertiary: #086788;
+            --color-text-light: #f4f4f4;
+            --color-text-dark: #333;
+            --color-background-dark: #1a1a1a;
+            --color-background-light: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--color-background-dark);
+            color: var(--color-text-light);
+            display: flex;
+        }
+
+        /* Main */
+        .content {
+            margin-left: 270px;
+            padding: 2rem;
+            width: calc(100% - 270px);
+        }
+
+        /* Header */
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chat-header h1 {
+            color: var(--color-secondary);
+        }
+
+        .notifications {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notifications .badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: var(--color-primary);
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+
+        /* Chat Container */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            background: #1f1f1f;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Lista de chats */
+        .chat-list {
+            border-right: 1px solid #333;
+            background: #151515;
+            display: flex;
+            flex-direction: column;
+            height: 75vh;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border-bottom: 1px solid #2a2a2a;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-item:hover,
+        .chat-item.active {
+            background: #242424;
+        }
+
+        .chat-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 0.8rem;
+            object-fit: cover;
+        }
+
+        .chat-info h3 {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .chat-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .status {
+            margin-left: auto;
+        }
+
+        .status.seen i {
+            color: var(--color-secondary);
+        }
+
+        .status.unseen i {
+            color: gray;
+        }
+
+        /* Ventana de chat */
+        .chat-window {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 75vh;
+        }
+
+        .chat-bg {
+            background: radial-gradient(circle at top left, #2a2a2a, #121212);
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* Mensajes */
+        .messages {
+            padding: 1rem;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .message {
+            padding: 0.7rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.received {
+            background: #2e2e2e;
+            align-self: flex-start;
+        }
+
+        .message.sent {
+            background: var(--color-primary);
+            align-self: flex-end;
+            color: #fff;
+        }
+
+        /* Input */
+        .chat-input {
+            display: flex;
+            padding: 0.8rem;
+            border-top: 1px solid #333;
+            background: #121212;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 8px;
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .chat-input button {
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            margin-left: 0.5rem;
+            padding: 0.6rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: var(--color-tertiary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(253, 202, 64, 0.3);
+        }
+
+        .modal-content h2 {
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            border-bottom: 1px solid #333;
+            padding: 0.8rem 0;
+        }
+
+        .notification-item i {
+            color: var(--color-secondary);
+        }
+
+        .close {
+            position: absolute;
+            top: 10%;
+            right: 35%;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,9 +268,7 @@
                 <a href="home.html"><i data-lucide="home"></i><span>Inicio</span></a>
                 <a href="explore.html"><i data-lucide="compass"></i><span>Explorar</span></a>
                 <a href="chats.html"><i data-lucide="message-circle"></i><span>Chats</span></a>
-                <a href="connections.html"><i data-lucide="users-round"></i><span>Conexiones</span></a>
                 <a href="profile.html"><i data-lucide="user-round"></i><span>Perfil</span></a>
-                <a href="favorites.html"><i data-lucide="heart"></i><span>Favoritos</span></a>
             </nav>
         </div>
 
@@ -39,14 +279,96 @@
     </aside>
 
     <!-- Contenido principal -->
-    <main style="margin-left:250px; padding:2rem;">
-        <h1>Bienvenido a Harmony 🎵</h1>
-        <p>Aquí va tu contenido principal...</p>
+    <main class="content">
+        <header class="chat-header">
+            <h1>Chats</h1>
+            <div class="notifications" id="notifBtn">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </div>
+        </header>
+
+        <!-- Contenedor general de chats -->
+        <section class="chat-container">
+            <!-- Lista de chats -->
+            <div class="chat-list">
+                <div class="chat-item active">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Andrea Martínez">
+                    <div class="chat-info">
+                        <h3>Andrea Martínez</h3>
+                        <p>Perfecto, te envío el audio mañana.</p>
+                    </div>
+                    <span class="status seen"><i data-lucide="check-check"></i></span>
+                </div>
+
+                <div class="chat-item">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos Pérez">
+                    <div class="chat-info">
+                        <h3>Carlos Pérez</h3>
+                        <p>¿Listo para grabar esta tarde?</p>
+                    </div>
+                    <span class="status unseen"><i data-lucide="check"></i></span>
+                </div>
+
+                <div class="chat-item">
+                    <img src="https://randomuser.me/api/portraits/women/46.jpg" alt="Lucía Vega">
+                    <div class="chat-info">
+                        <h3>Lucía Vega</h3>
+                        <p>Te mando la mezcla final 🔥</p>
+                    </div>
+                    <span class="status seen"><i data-lucide="check-check"></i></span>
+                </div>
+            </div>
+
+            <!-- Ventana de chat -->
+            <div class="chat-window">
+                <div class="chat-bg">
+                    <div class="messages">
+                        <div class="message received">
+                            <p>Hola Andrea, ¿cómo va la grabación?</p>
+                        </div>
+                        <div class="message sent">
+                            <p>¡Hola! Todo bien, estoy afinando detalles 😄</p>
+                        </div>
+                        <div class="message received">
+                            <p>Genial, no olvides mandarme la pista cuando esté lista.</p>
+                        </div>
+                        <div class="message sent">
+                            <p>Perfecto, te la mando en cuanto termine 💪</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Escribe un mensaje...">
+                        <button><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Modal de notificaciones -->
+    <div id="notifModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Notificaciones</h2>
+            <div class="notification-item">
+                <i data-lucide="mail"></i>
+                <div>
+                    <strong>Postulación Recibida:</strong>
+                    <p>Has recibido una nueva postulación para tu proyecto <b>“Colaboración EP Indie Pop”</b>.</p>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i data-lucide="user-plus"></i>
+                <div>
+                    <strong>Nueva conexión:</strong>
+                    <p><b>Carlos Pérez</b> te ha enviado una solicitud para conectar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        lucide.createIcons();
-    </script>
     <script>
         lucide.createIcons();
 
@@ -70,5 +392,15 @@
                 link.classList.add("active");
             });
         });
+    </script>
+    <script>
+        // Modal
+        const modal = document.getElementById("notifModal");
+        const btn = document.getElementById("notifBtn");
+        const span = document.querySelector(".close");
+
+        btn.onclick = () => modal.style.display = "flex";
+        span.onclick = () => modal.style.display = "none";
+        window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
     </script>
 </body>

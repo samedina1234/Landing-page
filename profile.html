@@ -12,6 +12,396 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
     <link rel="stylesheet" href="CSS/homepage.css">
+    <style>
+        :root {
+            --color-primary: #820D76;
+            --color-secondary: #FDCA40;
+            --color-tertiary: #086788;
+            --color-text-light: #f4f4f4;
+            --color-text-dark: #333;
+            --color-background-dark: #1a1a1a;
+            --color-background-light: #ffffff;
+        }
+
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        main {
+            margin-left: 250px;
+            /* espacio para el navbar */
+            padding: 40px;
+        }
+
+        /* Banner */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: url('https://cdn.cosmos.so/925393ac-da47-426a-90e2-941f6fbe6b04?format=jpeg') center/cover no-repeat;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .perfil-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .perfil-info img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        .perfil-info h2 {
+            font-size: 1.8em;
+            margin: 0;
+        }
+
+        .perfil-info p {
+            color: #bbb;
+            margin: 5px 0;
+        }
+
+        .favorito-btn {
+            background: none;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1em;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .favorito-btn.active {
+            background: #ff0055;
+            border-color: #ff0055;
+        }
+
+        /* ======================= HEADER PERFIL ======================= */
+        .profile-header {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #111;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 10px rgba(130, 13, 118, 0.3);
+        }
+
+        .profile-banner {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .profile-info {
+            position: absolute;
+            bottom: 1rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--color-secondary);
+            object-fit: cover;
+            background: #222;
+        }
+
+        .profile-text h1 {
+            margin: 0;
+            color: var(--color-secondary);
+            font-size: 1.8rem;
+        }
+
+        .profile-text p {
+            margin: 0.3rem 0;
+            color: #bbb;
+        }
+
+        .profile-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-tertiary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-text-light);
+            border: 2px solid var(--color-secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-secondary);
+            color: #111;
+        }
+
+        /* ======================= DATOS ARTISTA ======================= */
+        .artist-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #1f1f1f;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            flex: 1 1 150px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--color-secondary);
+            margin: 0;
+        }
+
+        .stat-card p {
+            margin: 0.3rem 0 0;
+            color: #aaa;
+        }
+
+        /* ======================= TABS ======================= */
+        /* Tabs */
+        .tabs {
+            margin-top: 40px;
+            display: flex;
+            gap: 25px;
+            border-bottom: 2px solid #222;
+        }
+
+        .tab {
+            cursor: pointer;
+            padding-bottom: 10px;
+            font-weight: 500;
+            color: #aaa;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #fff;
+            border-bottom: 2px solid #ff0055;
+        }
+
+        /* ======================= GALERÍA ======================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background: #1f1f1f;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(130, 13, 118, 0.4);
+        }
+
+        .post-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 1rem;
+        }
+
+        .post-content h4 {
+            margin: 0;
+            color: var(--color-secondary);
+        }
+
+        .post-content p {
+            margin: 0.3rem 0 0;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        .content-section {
+            margin-top: 30px;
+        }
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .post {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+        }
+
+        .post img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .post-info {
+            padding: 15px;
+        }
+
+        .post h3 {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .bookmark {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .bookmark.active {
+            color: #ffcc00;
+        }
+
+        /* Sobre mí */
+        .sobre-mi {
+            display: none;
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        /* Colaboraciones */
+        .colaboraciones {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .colab {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .colab:hover {
+            transform: scale(1.05);
+        }
+
+        .colab img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        /* ======================= MODAL ======================= */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #222;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h3 {
+            color: var(--color-secondary);
+            margin: 0 0 0.5rem;
+        }
+
+        .modal-content p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+        }
+    </style>
 </head>
 
 <body>
@@ -26,9 +416,7 @@
                 <a href="home.html"><i data-lucide="home"></i><span>Inicio</span></a>
                 <a href="explore.html"><i data-lucide="compass"></i><span>Explorar</span></a>
                 <a href="chats.html"><i data-lucide="message-circle"></i><span>Chats</span></a>
-                <a href="connections.html"><i data-lucide="users-round"></i><span>Conexiones</span></a>
                 <a href="profile.html"><i data-lucide="user-round"></i><span>Perfil</span></a>
-                <a href="favorites.html"><i data-lucide="heart"></i><span>Favoritos</span></a>
             </nav>
         </div>
 
@@ -38,15 +426,93 @@
         </div>
     </aside>
 
-    <!-- Contenido principal -->
-    <main style="margin-left:250px; padding:2rem;">
-        <h1>Bienvenido a Harmony 🎵</h1>
-        <p>Aquí va tu contenido principal...</p>
+    <main>
+        <section class="banner" data-aos="fade-down">
+            <div class="perfil-info">
+                <img src="https://cdn.cosmos.so/f0506181-7938-4ef2-b93b-5c0176ca50b5?format=jpeg" alt="Perfil">
+                <div>
+                    <h2>Ren</h2>
+                    <p>Guayaquil • Artista independiente</p>
+                </div>
+            </div>
+            <button class="favorito-btn"><i class="fa-solid fa-heart"></i> Favorito</button>
+        </section>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="inicio">Inicio</div>
+            <div class="tab" data-tab="colaboraciones">Colaboraciones</div>
+            <div class="tab" data-tab="sobre-mi">Sobre mí</div>
+        </div>
+
+        <section id="inicio" class="content-section" data-aos="fade-up">
+            <div class="posts">
+                <div class="post" data-aos="fade-up">
+                    <i class="fa-regular fa-bookmark bookmark"></i>
+                    <img src="https://cdn.cosmos.so/5ed61905-e0e9-439f-9f35-245dac6b3eef?format=jpeg">
+                    <div class="post-info">
+                        <h3>SICK SICK SOUL: VOL 1</h3>
+                        <p>Teaser exclusivo del nuevo álbum.</p>
+                    </div>
+                </div>
+
+                <div class="post" data-aos="fade-up">
+                    <i class="fa-regular fa-bookmark bookmark"></i>
+                    <img src="https://cdn.cosmos.so/f4d5367c-5a25-48e3-9fc3-16c2d531446c?format=jpeg">
+                    <div class="post-info">
+                        <h3>Behind The Scenes</h3>
+                        <p>Un vistazo al proceso creativo de Ren.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="colaboraciones" class="colaboraciones" data-aos="fade-up">
+            <div class="colab">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Colaborador">
+                <h4>Luna Vega</h4>
+                <p>Productora musical</p>
+            </div>
+            <div class="colab">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Colaborador">
+                <h4>Axel Noir</h4>
+                <p>Guitarrista</p>
+            </div>
+        </section>
+        <section id="colaboraciones" class="colaboraciones" data-aos="fade-up">
+            <div class="colab">
+                <img src="https://i.pinimg.com/564x/f5/0b/a9/f50ba940b8fa3bfa420efc79e5c6e030.jpg" alt="Colaborador">
+                <h4>Luna Vega</h4>
+                <p>Productora musical</p>
+            </div>
+            <div class="colab">
+                <img src="https://i.pinimg.com/736x/a8/02/ed/a802ed7f1cc65e95a5369c2688ef49ce.jpg" alt="Colaborador">
+                <h4>Axel Noir</h4>
+                <p>Guitarrista</p>
+            </div>
+        </section>
+
+        <section id="sobre-mi" class="sobre-mi" data-aos="fade-up">
+            <h3>Sobre mí</h3>
+            <p>
+                Artista guayaquileño apasionado por la fusión de géneros y la exploración emocional en la música.
+                He colaborado con artistas locales e internacionales y busco seguir creando obras que conecten con el
+                alma.
+            </p>
+        </section>
     </main>
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <i data-lucide="x" class="close-modal"></i>
+            <img src="https://cdn.cosmos.so/4b27c5c4-0f02-4b17-a567-d5b10109c72c?format=jpeg" alt="Post Detalle">
+            <h3>Título del proyecto</h3>
+            <p>Descripción más detallada de la publicación o proyecto. Aquí podrías incluir notas del artista,
+                inspiración, equipo de trabajo, etc.</p>
+        </div>
+    </div>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         lucide.createIcons();
 
@@ -68,6 +534,41 @@
             link.addEventListener("click", () => {
                 links.forEach(l => l.classList.remove("active"));
                 link.classList.add("active");
+            });
+        });
+    </script>
+    <script>
+        AOS.init({ duration: 700 });
+
+        // Botón de favorito en banner
+        const favBtn = document.querySelector('.favorito-btn');
+        favBtn.addEventListener('click', () => {
+            favBtn.classList.toggle('active');
+        });
+
+        // Guardar post (bookmark)
+        document.querySelectorAll('.bookmark').forEach(icon => {
+            icon.addEventListener('click', () => {
+                icon.classList.toggle('active');
+                icon.classList.toggle('fa-solid');
+                icon.classList.toggle('fa-regular');
+            });
+        });
+
+        // Tabs (Inicio, Colaboraciones, Sobre mí)
+        const tabs = document.querySelectorAll('.tab');
+        const sections = {
+            inicio: document.getElementById('inicio'),
+            colaboraciones: document.getElementById('colaboraciones'),
+            'sobre-mi': document.getElementById('sobre-mi')
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                Object.values(sections).forEach(s => s.style.display = 'none');
+                sections[tab.dataset.tab].style.display = 'block';
             });
         });
     </script>

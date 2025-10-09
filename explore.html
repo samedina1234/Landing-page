@@ -12,6 +12,109 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
     <link rel="stylesheet" href="CSS/homepage.css">
+    <style>
+        :root {
+            --color-primary: #820D76;
+            /* Morado */
+            --color-secondary: #FDCA40;
+            /* Amarillo */
+            --color-tertiary: #086788;
+            /* Azul */
+            --color-text-light: #f4f4f4;
+            --color-text-dark: #333;
+            --color-background-dark: #1a1a1a;
+            --color-background-light: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--color-background-dark);
+            color: var(--color-text-light);
+            display: flex;
+        }
+
+        .content {
+            margin-left: 270px;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .filters {
+            background: var(--color-background-dark);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filters form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .filters select,
+        .filters button {
+            padding: 0.6rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Montserrat';
+        }
+
+        .filters select {
+            flex: 1;
+            background: var(--color-background-dark);
+            color: var(--color-text-light);
+        }
+
+        .filters button {
+            background: var(--color-secondary);
+            color: var(--color-text-light);
+            cursor: pointer;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: #1b1b1b;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .profile-card h3 {
+            margin-top: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-card .verified {
+            color: var(--color-secondary);
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,9 +129,7 @@
                 <a href="home.html"><i data-lucide="home"></i><span>Inicio</span></a>
                 <a href="explore.html"><i data-lucide="compass"></i><span>Explorar</span></a>
                 <a href="chats.html"><i data-lucide="message-circle"></i><span>Chats</span></a>
-                <a href="connections.html"><i data-lucide="users-round"></i><span>Conexiones</span></a>
                 <a href="profile.html"><i data-lucide="user-round"></i><span>Perfil</span></a>
-                <a href="favorites.html"><i data-lucide="heart"></i><span>Favoritos</span></a>
             </nav>
         </div>
 
@@ -37,15 +138,116 @@
             <a href="index.html"><i data-lucide="log-out"></i><span>Cerrar sesión</span></a>
         </div>
     </aside>
-
     <!-- Contenido principal -->
-    <main style="margin-left:250px; padding:2rem;">
-        <h1>Bienvenido a Harmony</h1>
-        <p>Aquí va tu contenido por explorar...</p>
+    <main class="content">
+        <h1>Explora Artistas y Colaboraciones</h1>
+
+        <!-- Filtros -->
+        <section class="filters" data-aos="fade-up">
+            <h2>Filtro avanzado</h2>
+            <form id="filterForm">
+                <select id="genre">
+                    <option value="">Género</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Pop">Pop</option>
+                    <option value="Jazz">Jazz</option>
+                    <option value="Reggaeton">Reggaetón</option>
+                </select>
+                <select id="location">
+                    <option value="">Ubicación</option>
+                    <option value="Quito">Quito</option>
+                    <option value="Guayaquil">Guayaquil</option>
+                    <option value="Cuenca">Cuenca</option>
+                </select>
+                <select id="monetization">
+                    <option value="">Monetización</option>
+                    <option value="Regalias">Regalias</option>
+                    <option value="Creditos">Creditos</option>
+                    <option value="Gratis">Gratis</option>
+                    <option value="Intercambio de Habilidades">Intercambio de Habilidades</option>
+                </select>
+                <select id="instrument">
+                    <option value="">Instrumento</option>
+                    <option value="Guitarra">Guitarra</option>
+                    <option value="Piano">Piano</option>
+                    <option value="Batería">Batería</option>
+                    <option value="Voz">Voz</option>
+                </select>
+                <select id="role">
+                    <option value="">Rol</option>
+                    <option value="Productor">Productor</option>
+                    <option value="Compositor">Compositor</option>
+                    <option value="Cantante">Cantante</option>
+                    <option value="Instrumentista">Instrumentista</option>
+                </select>
+                <button type="submit">Filtrar</button>
+            </form>
+        </section>
+
+        <!-- Resultados -->
+        <section class="results" data-aos="fade-up">
+            <h2>Perfiles sugeridos</h2>
+            <div class="profile-container" id="profilesContainer">
+                <!-- Perfiles generados por JS -->
+            </div>
+        </section>
     </main>
+
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <script>
         lucide.createIcons();
+        AOS.init();
+
+        const profiles = [
+            { name: "Andrea Martínez", verified: true, location: "Quito", genre: "Pop", monetization: "Sí", instrument: "Voz", role: "Cantante", img: "https://randomuser.me/api/portraits/women/44.jpg" },
+            { name: "Carlos Pérez", verified: false, location: "Guayaquil", genre: "Rock", monetization: "No", instrument: "Guitarra", role: "Instrumentista", img: "https://randomuser.me/api/portraits/men/45.jpg" },
+            { name: "Lucía Vega", verified: true, location: "Cuenca", genre: "Jazz", monetization: "Sí", instrument: "Piano", role: "Productor", img: "https://randomuser.me/api/portraits/women/46.jpg" },
+            { name: "Diego Torres", verified: false, location: "Quito", genre: "Reggaeton", monetization: "Sí", instrument: "Batería", role: "Compositor", img: "https://randomuser.me/api/portraits/men/47.jpg" },
+            { name: "María López", verified: true, location: "Guayaquil", genre: "Pop", monetization: "No", instrument: "Voz", role: "Cantante", img: "https://randomuser.me/api/portraits/women/48.jpg" }
+        ];
+
+        const container = document.getElementById('profilesContainer');
+
+        function renderProfiles(list) {
+            container.innerHTML = '';
+            list.forEach(p => {
+                container.innerHTML += `
+                    <div class="profile-card" data-aos="fade-up">
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="info">
+                            <h3>${p.name} ${p.verified ? '<i data-lucide="check-circle" class="verified"></i>' : ''}</h3>
+                            <p><strong>Género:</strong> ${p.genre}</p>
+                            <p><strong>Instrumento:</strong> ${p.instrument}</p>
+                            <p><strong>Rol:</strong> ${p.role}</p>
+                            <p><strong>Monetización:</strong> ${p.monetization}</p>
+                            <p><strong>Ubicación:</strong> ${p.location}</p>
+                        </div>
+                    </div>`;
+            });
+            lucide.createIcons();
+        }
+
+        renderProfiles(profiles);
+
+        document.getElementById('filterForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const genre = document.getElementById('genre').value;
+            const location = document.getElementById('location').value;
+            const monetization = document.getElementById('monetization').value;
+            const instrument = document.getElementById('instrument').value;
+            const role = document.getElementById('role').value;
+
+            const filtered = profiles.filter(p => {
+                return (!genre || p.genre === genre) &&
+                    (!location || p.location === location) &&
+                    (!monetization || p.monetization === monetization) &&
+                    (!instrument || p.instrument === instrument) &&
+                    (!role || p.role === role);
+            });
+
+            renderProfiles(filtered);
+        });
     </script>
     <script>
         lucide.createIcons();
